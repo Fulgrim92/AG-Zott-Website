@@ -7,7 +7,6 @@
 import home from '../data/home.json';
 import assets from '../data/assets.json';
 import Label from './Label.astro';
-import PHack from './PHack.astro';
 import { url } from '../lib/url';
 const P = home.pipeline;
 const rec = assets.twoPhoton.recordings[0];
@@ -53,7 +52,6 @@ const rec = assets.twoPhoton.recordings[0];
     </div>
   </div>
 </section>
-<PHack />
 
 <style>
   .dp { padding: 0 clamp(var(--s2), 4vw, var(--s6)) var(--s7); }
