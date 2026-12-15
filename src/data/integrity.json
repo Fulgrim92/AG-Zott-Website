@@ -5,42 +5,50 @@
     {
       "n": "I",
       "title": "The data are sacred",
-      "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show."
+      "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show.",
+      "icon": "shield"
     },
     {
       "n": "II",
       "title": "Honesty over elegance",
-      "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record."
+      "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record.",
+      "icon": "errorbars"
     },
     {
       "n": "III",
       "title": "Show the whole picture",
-      "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported."
+      "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported.",
+      "icon": "eye"
     },
     {
       "n": "IV",
       "title": "Everything can be traced",
-      "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it."
+      "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it.",
+      "icon": "chain"
     },
     {
       "n": "V",
       "title": "Doubt ourselves first",
-      "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest."
+      "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest.",
+      "icon": "doubt"
     },
     {
       "n": "VI",
       "title": "Respect for the animals",
-      "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives."
+      "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives.",
+      "icon": "mouse"
     },
     {
       "n": "VII",
       "title": "Credit is earned and shared",
-      "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here."
+      "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here.",
+      "icon": "people"
     },
     {
       "n": "VIII",
       "title": "Speak up, without fear",
-      "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal."
+      "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal.",
+      "icon": "speak"
     }
   ],
   "enemy": {
@@ -60,33 +68,59 @@
         "def": "Using other people's work or ideas without proper credit."
       }
     ],
-    "grey": "Just as corrosive are the quieter practices: p-hacking, selective reporting, undisclosed changes of analysis, and image adjustments that alter what the data say. We treat them with the same seriousness."
+    "grey": "Just as corrosive are the quieter practices: p-hacking, selective reporting, undisclosed changes of analysis, and image adjustments that alter what the data say. We treat them with the same seriousness.",
+    "stats": [
+      {
+        "value": "3.8%",
+        "text": "of 20,621 biomedical papers contained inappropriately duplicated images, about half of them suggesting deliberate manipulation.",
+        "source": "Bik, Casadevall & Fang, mBio 2016",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941872/"
+      },
+      {
+        "value": "67.4%",
+        "text": "of 2,047 retracted biomedical and life-science articles were retracted because of misconduct, not honest error.",
+        "source": "Fang, Steen & Casadevall, PNAS 2012",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479492/"
+      }
+    ],
+    "case": {
+      "title": "Our own field is not immune",
+      "text": "In 2024, Nature retracted a widely cited 2006 paper on the amyloid-β oligomer Aβ*56 after problems were found in its images. For years it had shaped how many labs thought about Alzheimer's disease. Every lab in this field carries that lesson.",
+      "source": "Retraction note, Nature 2024",
+      "href": "https://experts.umn.edu/en/publications/retraction-note-a-specific-amyloid-%CE%B2-protein-assembly-in-the-brai/"
+    }
   },
   "practicesVerified": false,
   "practices": [
     {
       "title": "Raw data stay untouched",
-      "text": "Original two-photon videos, electrophysiology traces and histology scans are stored read-only and archived for at least ten years, as the DFG Code requires."
+      "text": "Original two-photon videos, electrophysiology traces and histology scans are stored read-only and archived for at least ten years, as the DFG Code requires.",
+      "icon": "lock"
     },
     {
       "title": "Analysis as code",
-      "text": "Processing is done with version-controlled scripts, so every step from raw file to figure can be re-run. Manual steps are logged."
+      "text": "Processing is done with version-controlled scripts, so every step from raw file to figure can be re-run. Manual steps are logged.",
+      "icon": "code"
     },
     {
       "title": "Rules before results",
-      "text": "Inclusion and exclusion criteria, ROI selection and statistical tests are defined before the data are examined."
+      "text": "Inclusion and exclusion criteria, ROI selection and statistical tests are defined before the data are examined.",
+      "icon": "rules"
     },
     {
       "title": "Blinded, then checked again",
-      "text": "Genotype and treatment are hidden during scoring and analysis wherever the experiment allows, and key results are re-analysed by a second lab member before submission."
+      "text": "Genotype and treatment are hidden during scoring and analysis wherever the experiment allows, and key results are re-analysed by a second lab member before submission.",
+      "icon": "blind"
     },
     {
       "title": "Honest images",
-      "text": "Brightness and contrast changes are applied to the whole image and to controls alike, and are reported. Nothing is added, removed, cloned or moved within an image."
+      "text": "Brightness and contrast changes are applied to the whole image and to controls alike, and are reported. Nothing is added, removed, cloned or moved within an image.",
+      "icon": "frame"
     },
     {
       "title": "Open where we can",
-      "text": "Data and code accompanying publications are shared following FAIR principles, within the limits of data protection."
+      "text": "Data and code accompanying publications are shared following FAIR principles, within the limits of data protection.",
+      "icon": "globe"
     }
   ],
   "speakUp": "If you have a concern about any of our work, please raise it. Talk to the PI or any senior lab member, or contact TUM's ombudspersons for good scientific practice confidentially. Outside the university, the German Research Ombudsman is also available to anyone.",

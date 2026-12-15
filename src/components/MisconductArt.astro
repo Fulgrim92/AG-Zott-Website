@@ -1,0 +1,95 @@
+---
+/** Small schematic vignettes for fabrication, falsification and plagiarism (integrity page). */
+interface Props { kind: 'Fabrication' | 'Falsification' | 'Plagiarism' }
+const { kind } = Astro.props;
+let seed = kind.length * 977;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const W = 280, H = 160;
+
+// Fabrication: noisy real measurements vs. invented points on a perfect line
+const real = Array.from({ length: 9 }, (_, i) => {
+  const x = 40 + i * 13;
+  return { x, y: 120 - (x - 40) * 0.35 + (rnd() - 0.5) * 38 };
+});
+const fake = Array.from({ length: 6 }, (_, i) => { const x = 165 + i * 17; return { x, y: 120 - (x - 40) * 0.55 }; });
+
+// Falsification: a micrograph with one cluster cloned elsewhere
+const bg = Array.from({ length: 34 }, () => ({ x: 10 + rnd() * 260, y: 10 + rnd() * 140, r: 3 + rnd() * 3, o: 0.25 + rnd() * 0.5 }));
+const cluster = [[0, 0, 6], [14, 5, 5], [6, 15, 4.5], [-9, 12, 4], [20, -8, 3.5]];
+const A = { x: 62, y: 52 }, B = { x: 196, y: 98 };
+const bgF = bg.filter((c) => ![A, B].some((o) => c.x > o.x - 28 && c.x < o.x + 38 && c.y > o.y - 28 && c.y < o.y + 33));
+
+const lines = [70, 62, 74, 55, 68, 72, 48];
+---
+<svg class="mc" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustration of ${kind.toLowerCase()}`}>
+  {kind === 'Fabrication' && (
+    <g>
+      <path d="M28 14 V138 H268" class="mc__axis" />
+      <line x1="40" y1="120" x2="264" y2={120 - 224 * 0.55} class="mc__fit" />
+      {real.map((p) => <circle cx={p.x} cy={p.y.toFixed(1)} r="4" class="mc__real" />)}
+      {fake.map((p, i) => <circle cx={p.x} cy={p.y.toFixed(1)} r="4" class:list={['mc__fake', { 'mc__fake--last': i === fake.length - 1 }]} />)}
+      <g transform={`translate(${fake[5].x + 4} ${fake[5].y - 4}) rotate(-40)`} class="mc__pencil">
+        <path d="M0 0 L8 -4 L8 4 Z" class="mc__tip" />
+        <rect x="8" y="-4" width="40" height="8" rx="1" />
+        <rect x="44" y="-4" width="6" height="8" class="mc__eraser" />
+      </g>
+      <text x="40" y="154" class="mc__t">measured</text>
+      <text x="170" y="154" class="mc__t mc__t--bad">invented</text>
+    </g>
+  )}
+  {kind === 'Falsification' && (
+    <g>
+      <rect width={W} height={H} rx="6" fill="#04121a" />
+      {bgF.map((c) => <circle cx={c.x.toFixed(1)} cy={c.y.toFixed(1)} r={c.r.toFixed(1)} class="mc__cell" style={`opacity:${c.o.toFixed(2)}`} />)}
+      {[A, B].map((o) => (
+        <g transform={`translate(${o.x} ${o.y})`}>
+          {cluster.map(([x, y, r]) => <circle cx={x} cy={y} r={r} class="mc__cell mc__cell--hi" />)}
+          <rect x="-20" y="-20" width="50" height="45" class="mc__box" />
+        </g>
+      ))}
+      <path d={`M${A.x + 32} ${A.y + 8} C ${A.x + 90} ${A.y}, ${B.x - 40} ${B.y - 50}, ${B.x - 4} ${B.y - 24}`} class="mc__arrow" marker-end="url(#mc-arr)" />
+      <defs><marker id="mc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mc__arrowhead" /></marker></defs>
+      <text x="150" y="30" class="mc__t mc__t--bad">cloned region</text>
+    </g>
+  )}
+  {kind === 'Plagiarism' && (
+    <g>
+      {[30, 160].map((x, k) => (
+        <g transform={`translate(${x} 14)`}>
+          <rect width="92" height="124" rx="4" class="mc__page" />
+          {lines.map((w, i) => (
+            <rect x="10" y={14 + i * 14} width={w} height="5" rx="2" class:list={['mc__line', { 'mc__line--hit': i >= 1 && i <= 4 }]} />
+          ))}
+          {k === 0 && <text x="10" y="118" class="mc__t">source</text>}
+          {k === 1 && <text x="10" y="118" class="mc__t mc__t--bad">no citation</text>}
+        </g>
+      ))}
+      <path d="M126 60 H154" class="mc__arrow" marker-end="url(#mc-arr2)" />
+      <defs><marker id="mc-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="mc__arrowhead" /></marker></defs>
+    </g>
+  )}
+</svg>
+<style>
+  .mc { width: 100%; height: auto; display: block; margin-bottom: var(--s2); border-radius: 8px; }
+  .mc__axis { fill: none; stroke: var(--text-3); stroke-width: 1.2; }
+  .mc__fit { stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
+  .mc__real { fill: none; stroke: var(--glow); stroke-width: 1.6; }
+  .mc__fake { fill: var(--red); }
+  .mc__pencil rect { fill: #e9c46a; }
+  .mc__pencil .mc__eraser { fill: #e98aa0; }
+  .mc__tip { fill: #e9f1f3; }
+  .mc__t { font: 500 10.5px var(--font-mono); fill: var(--text-2); letter-spacing: .05em; }
+  .mc__t--bad { fill: var(--red); }
+  .mc__cell { fill: var(--green); }
+  .mc__cell--hi { opacity: .95; }
+  .mc__box { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 3; }
+  .mc__arrow { fill: none; stroke: var(--red); stroke-width: 1.6; }
+  .mc__arrowhead { fill: var(--red); }
+  .mc__page { fill: color-mix(in srgb, var(--text) 6%, transparent); stroke: var(--line-2); }
+  .mc__line { fill: var(--text-3); opacity: .5; }
+  .mc__line--hit { fill: var(--red); opacity: .85; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mc__fake--last { animation: mc-blink 2.4s infinite; }
+  }
+  @keyframes mc-blink { 0%, 50% { opacity: 1; } 60%, 90% { opacity: 0; } }
+</style>

@@ -1,0 +1,99 @@
+---
+/**
+ * Integrity page hero: a two-photon field inspected through a magnifier, with a
+ * "raw data" seal. Illustrative schematic only: the cells are generated, not lab data.
+ */
+import Label from './Label.astro';
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const W = 560, H = 440;
+const cells = Array.from({ length: 95 }, () => ({
+  x: 18 + rnd() * (W - 36), y: 18 + rnd() * (H - 36),
+  rx: 6 + rnd() * 4, ry: 4.5 + rnd() * 3, rot: Math.round(rnd() * 180),
+  o: 0.3 + rnd() * 0.65, d: (rnd() * 6).toFixed(2), active: rnd() > 0.78,
+}));
+const L = { x: 380, y: 215, r: 112, z: 2.1 };
+const sealText = 'RAW DATA · UNTOUCHED · TRACEABLE · ';
+---
+<figure class="ih theme-dark" aria-labelledby="ih-cap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustration: a magnifying glass inspects a field of fluorescent neurons; a seal reads raw data, untouched, traceable.">
+    <defs>
+      <filter id="ih-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+      <clipPath id="ih-lens"><circle cx={L.x} cy={L.y} r={L.r} /></clipPath>
+      <path id="ih-seal" d="M 100 352 m -50 0 a 50 50 0 1 1 100 0 a 50 50 0 1 1 -100 0" />
+      <radialGradient id="ih-vig" cx="50%" cy="45%" r="70%"><stop offset="60%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".55" /></radialGradient>
+    </defs>
+    <rect width={W} height={H} fill="#04121a" />
+    <g class="ih__field">
+      {cells.map((c) => (
+        <g transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.rot})`} class:list={[{ 'ih__act': c.active }]} style={`--o:${c.o.toFixed(2)};--d:${c.d}s`}>
+          <ellipse rx={c.rx * 1.5} ry={c.ry * 1.5} class="ih__halo" filter="url(#ih-glow)" />
+          <ellipse rx={c.rx} ry={c.ry} class="ih__cell" />
+        </g>
+      ))}
+    </g>
+    <rect width={W} height={H} fill="url(#ih-vig)" />
+
+    <!-- magnified view: same cells, scaled about the lens centre -->
+    <g clip-path="url(#ih-lens)">
+      <rect x={L.x - L.r} y={L.y - L.r} width={L.r * 2} height={L.r * 2} fill="#061b25" />
+      <g transform={`translate(${L.x} ${L.y}) scale(${L.z}) translate(${-L.x} ${-L.y})`}>
+        {cells.filter((c) => Math.hypot(c.x - L.x, c.y - L.y) < L.r / L.z + 14).map((c) => (
+          <g transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.rot})`} class:list={[{ 'ih__act': c.active }]} style={`--o:${c.o.toFixed(2)};--d:${c.d}s`}>
+            <ellipse rx={c.rx * 1.4} ry={c.ry * 1.4} class="ih__halo" filter="url(#ih-glow)" />
+            <ellipse rx={c.rx} ry={c.ry} class="ih__cell" />
+            <ellipse rx={c.rx * 0.45} ry={c.ry * 0.45} class="ih__nuc" />
+          </g>
+        ))}
+      </g>
+      <g class="ih__grid">
+        {[-2, -1, 0, 1, 2].map((k) => <><line x1={L.x + k * 40} y1={L.y - L.r} x2={L.x + k * 40} y2={L.y + L.r} /><line x1={L.x - L.r} y1={L.y + k * 40} x2={L.x + L.r} y2={L.y + k * 40} /></>)}
+      </g>
+    </g>
+    <circle cx={L.x} cy={L.y} r={L.r} class="ih__ring" />
+    <circle cx={L.x} cy={L.y} r={L.r + 7} class="ih__ring2" />
+    <line x1={L.x + L.r * 0.74} y1={L.y + L.r * 0.74} x2={L.x + L.r * 1.25} y2={L.y + L.r * 1.25} class="ih__handle" />
+
+    <!-- seal -->
+    <g class="ih__seal">
+      <circle cx="100" cy="352" r="64" class="ih__seal-bg" />
+      <circle cx="100" cy="352" r="62" class="ih__seal-ring" />
+      <circle cx="100" cy="352" r="38" class="ih__seal-ring" />
+      <g class="ih__seal-rot"><text class="ih__seal-text"><textPath href="#ih-seal" textLength="306">{sealText}</textPath></text></g>
+      <path d="M86 352 L96 362 L115 341" class="ih__check" />
+    </g>
+
+    <text x="18" y="28" class="ih__meta">2P · CA1 · raw frame</text>
+    <g transform={`translate(${W - 98} ${H - 22})`}><line x1="0" y1="0" x2="70" y2="0" class="ih__bar" /><text x="35" y="-8" class="ih__meta" text-anchor="middle">20 µm</text></g>
+  </svg>
+  <figcaption id="ih-cap">
+    <span class="mono small">sha256 9f2c…e41a <span class="ih__ok">= archived original ✓</span></span>
+    <Label kind="schematic" text="Illustration" />
+  </figcaption>
+</figure>
+<style>
+  .ih { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); background: #04121a; }
+  .ih svg { width: 100%; height: auto; }
+  .ih figcaption { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: 10px 16px; border-top: 1px solid var(--line); color: var(--text-2); flex-wrap: wrap; }
+  .ih__ok { color: var(--green); }
+  .ih__cell { fill: var(--green); opacity: var(--o); }
+  .ih__halo { fill: var(--green); opacity: calc(var(--o) * .35); }
+  .ih__nuc { fill: #04121a; opacity: .75; }
+  .ih__grid line { stroke: #fff; stroke-opacity: .06; stroke-width: .8; }
+  .ih__ring { fill: none; stroke: #e9f1f3; stroke-width: 5; }
+  .ih__ring2 { fill: none; stroke: #e9f1f3; stroke-opacity: .25; stroke-width: 1; }
+  .ih__handle { stroke: #e9f1f3; stroke-width: 16; stroke-linecap: round; }
+  .ih__seal-bg { fill: #04121a; fill-opacity: .85; }
+  .ih__seal-ring { fill: none; stroke: var(--glow); stroke-width: 1.4; }
+  .ih__seal-text { font: 600 10.5px var(--font-mono); fill: var(--glow); letter-spacing: .06em; }
+  .ih__check { fill: none; stroke: var(--glow); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .ih__meta { font: 500 11px var(--font-mono); fill: var(--text-2); letter-spacing: .04em; }
+  .ih__bar { stroke: #e9f1f3; stroke-width: 3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ih__act .ih__cell, .ih__act .ih__halo { animation: ih-flash 6s var(--d) infinite ease-out; }
+    .ih__seal-rot { transform-origin: 100px 352px; animation: ih-seal 40s linear infinite; }
+  }
+  :global(html[data-motion='off']) .ih * { animation: none !important; }
+  @keyframes ih-flash { 0%, 70%, 100% { opacity: var(--o); } 74% { opacity: 1; } }
+  @keyframes ih-seal { to { transform: rotate(360deg); } }
+</style>
