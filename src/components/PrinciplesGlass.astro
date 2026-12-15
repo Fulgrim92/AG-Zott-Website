@@ -1,13 +1,13 @@
 ---
 /**
- * The eight principles as a scroll-driven three.js stage (src/scripts/principles.ts).
- * Text lives in src/data/integrity.json → principles (title, text, who, quip).
+ * The eight principles as a scroll-driven three.js stage of symbolic demos (src/scripts/principles.ts).
+ * Text lives in src/data/integrity.json → principles (title, text, symbol, demo).
  * Without WebGL the stage shows the principle's line icon instead.
  */
 import Icon from './Icon.astro';
 import Label from './Label.astro';
-interface Props { principles: { n: string; title: string; text: string; icon: string; who: string; quip: string }[]; cast: string }
-const { principles, cast } = Astro.props;
+interface Props { principles: { n: string; title: string; text: string; icon: string; symbol: string; demo: string }[] }
+const { principles } = Astro.props;
 ---
 <section class="pg theme-dark" data-pg aria-labelledby="pg-h">
   <div class="container container--wide">
@@ -15,17 +15,16 @@ const { principles, cast } = Astro.props;
       <p class="eyebrow">Our code</p>
       <h2 id="pg-h">Eight principles we do not bend</h2>
       <p class="muted">Every member of the lab, from student to PI, commits to these principles. They follow the DFG Code of Conduct and the European Code of Conduct for Research Integrity, which bind all research at TUM.</p>
-      <p class="small pg__cast">{cast}</p>
     </div>
     <div class="pg__grid">
       <ol class="pg__steps" role="list">
         {principles.map((p, i) => (
-          <li class="pg__step" data-pg-step data-who={p.who} data-line={p.quip}>
+          <li class="pg__step" data-pg-step data-symbol={p.symbol} data-demo={p.demo}>
             <div class="pg__card">
               <p class="pg__num"><span class="pg__roman">{p.n}</span><span class="mono small">{String(i + 1).padStart(2, '0')} / 08</span></p>
               <h3>{p.title}</h3>
               <p class="muted">{p.text}</p>
-              <p class="visually-hidden">{p.who} says: “{p.quip}”</p>
+              <p class="pg__sym"><span class="mono">Symbol</span> {p.symbol}<span class="visually-hidden">: {p.demo}</span></p>
             </div>
           </li>
         ))}
@@ -37,8 +36,8 @@ const { principles, cast } = Astro.props;
             {principles.map((p, i) => <span class="pg__fb" data-i={i}><Icon name={p.icon} size={120} /></span>)}
           </div>
           <div class="pg__bubble" data-pg-bubble aria-hidden="true">
-            <span class="pg__who mono" data-pg-who>{principles[0].who}</span>
-            <span class="pg__line" data-pg-line>{principles[0].quip}</span>
+            <span class="pg__who mono" data-pg-who>{principles[0].symbol}</span>
+            <span class="pg__line" data-pg-line>{principles[0].demo}</span>
           </div>
           <div class="pg__dots" role="group" aria-label="Jump to principle">
             {principles.map((p, i) => <button class:list={['pg__dot', { 'is-on': i === 0 }]} data-pg-dot aria-label={`Principle ${p.n}: ${p.title}`}>{p.n}</button>)}
@@ -64,7 +63,6 @@ const { principles, cast } = Astro.props;
 <style>
   .pg { padding: var(--s7) clamp(var(--s2), 4vw, var(--s6)) var(--s6); position: relative; }
   .pg__intro { max-width: 760px; margin-bottom: var(--s5); }
-  .pg__cast { color: var(--glow); font-style: italic; }
   .pg__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s5); align-items: start; }
   .pg__steps { list-style: none; margin: 0; padding: 0; }
   .pg__step { min-height: 78vh; display: flex; align-items: center; }
@@ -87,24 +85,25 @@ const { principles, cast } = Astro.props;
   .pg__stage[data-active='0'] .pg__fb[data-i='0'], .pg__stage[data-active='1'] .pg__fb[data-i='1'], .pg__stage[data-active='2'] .pg__fb[data-i='2'],
   .pg__stage[data-active='3'] .pg__fb[data-i='3'], .pg__stage[data-active='4'] .pg__fb[data-i='4'], .pg__stage[data-active='5'] .pg__fb[data-i='5'],
   .pg__stage[data-active='6'] .pg__fb[data-i='6'], .pg__stage[data-active='7'] .pg__fb[data-i='7'] { opacity: 1; }
-  .pg__bubble { position: absolute; left: 50%; top: var(--s3); transform: translateX(-50%); width: min(88%, 520px); padding: 14px 20px 16px; border-radius: 18px;
-    background: rgba(255, 255, 255, .94); color: #0c1c24; box-shadow: 0 12px 40px -12px rgba(0,0,0,.5); text-align: center; }
-  .pg__bubble::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
-  .pg__who { display: block; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: #13595f; margin-bottom: 2px; }
-  .pg__line { font-family: var(--font-serif); font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.3; }
+  .pg__bubble { position: absolute; left: var(--s3); right: var(--s3); bottom: 64px; max-width: 560px; padding: 14px 18px;
+    border-radius: 12px; background: rgba(4, 18, 26, .62); border: 1px solid var(--line-2); backdrop-filter: blur(8px); color: var(--text); }
+  .pg__who { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--glow); margin-bottom: 4px; }
+  .pg__line { font-size: .95rem; line-height: 1.5; color: var(--text-2); display: block; }
+  .pg__sym { margin-top: var(--s2); font-size: .9rem; color: var(--glow); }
+  .pg__sym .mono { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin-right: .5em; }
   .pg__dots { position: absolute; left: 50%; bottom: var(--s2); transform: translateX(-50%); display: flex; gap: 6px; }
   .pg__dot { min-width: 34px; height: 28px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(5, 19, 25, .6); color: var(--text-2);
     font: 500 .72rem var(--font-serif); cursor: pointer; transition: all .3s; }
   .pg__dot.is-on { background: var(--glow); color: #04121a; border-color: var(--glow); }
   .pg__label { position: absolute; right: 12px; top: 12px; }
-  .pg__bubble { top: 52px; }
   @media (max-width: 899px) {
     .pg__grid { grid-template-columns: 1fr; gap: 0; }
     .pg__sticky { order: -1; top: var(--header-h); height: 52vh; z-index: 2; margin-inline: calc(-1 * clamp(var(--s2), 4vw, var(--s6))); }
     .pg__stage { border-radius: 0; border-inline: 0; }
     .pg__step, .pg__step:first-child, .pg__step:last-child { min-height: 62vh; align-items: flex-end; padding: 0 0 6vh; }
     .pg__card { padding: var(--s3); }
-    .pg__bubble { top: 44px; padding: 10px 14px 12px; }
+    .pg__bubble { left: 12px; right: 12px; bottom: 48px; padding: 8px 12px; }
+    .pg__line { font-size: .82rem; }
     .pg__dot { min-width: 28px; height: 24px; font-size: .64rem; }
     .pg__label { display: none; }
   }

@@ -7,64 +7,64 @@
       "title": "The data are sacred",
       "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show.",
       "icon": "shield",
-      "who": "Pyra",
-      "quip": "Raw files are read-only. So is my patience."
+      "symbol": "Sealed in glass",
+      "demo": "The raw recording is held in glass: anyone can see it, nothing can reach in and alter it."
     },
     {
       "n": "II",
       "title": "Honesty over elegance",
       "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record.",
       "icon": "errorbars",
-      "who": "Pyra",
-      "quip": "Yours is prettier. Mine actually happened."
+      "symbol": "The honest spread",
+      "demo": "Real measurements keep their error bars. The tidy red line they could be bent into dissolves; the true spread stays."
     },
     {
       "n": "III",
       "title": "Show the whole picture",
       "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported.",
       "icon": "eye",
-      "who": "Pyra",
-      "quip": "Lovely cell. Now show us the other 1,247."
+      "symbol": "Open the frame",
+      "demo": "A crop around two convenient cells widens until every cell, trial and animal is back in view."
     },
     {
       "n": "IV",
       "title": "Everything can be traced",
       "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it.",
       "icon": "chain",
-      "who": "Pyra",
-      "quip": "Every figure has a family tree. Ours goes all the way back to the raw file."
+      "symbol": "Wired to the source",
+      "demo": "Each figure is connected to its raw file through versioned steps. Signals run forward to build it and back to verify it."
     },
     {
       "n": "V",
       "title": "Doubt ourselves first",
       "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest.",
       "icon": "doubt",
-      "who": "Pyra",
-      "quip": "Prime suspect for every error? Me. Always me."
+      "symbol": "The lens turns inward",
+      "demo": "We sweep our own results first. When the lens finds an error, it is corrected before anyone else has to."
     },
     {
       "n": "VI",
       "title": "Respect for the animals",
       "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives.",
       "icon": "mouse",
-      "who": "Mo",
-      "quip": "I gave you my best data. Make it count."
+      "symbol": "Replace · Reduce · Refine",
+      "demo": "The 3Rs as three interlocked rings around the animals whose welfare we are responsible for."
     },
     {
       "n": "VII",
       "title": "Credit is earned and shared",
       "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here.",
       "icon": "people",
-      "who": "The whole team",
-      "quip": "Et al. are people too."
+      "symbol": "Every node counts",
+      "demo": "Each contribution is connected to the result, and the light reaches each one in turn."
     },
     {
       "n": "VIII",
       "title": "Speak up, without fear",
       "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal.",
       "icon": "speak",
-      "who": "Pyra",
-      "quip": "Hold on… haven't we seen that cell before?"
+      "symbol": "One voice, every point",
+      "demo": "A single signal travels across the whole field. Speaking up is how science corrects itself."
     }
   ],
   "enemy": {
@@ -165,6 +165,5 @@
       "label": "The ARRIVE guidelines 2.0 for reporting animal research (Percie du Sert et al., 2020)",
       "href": "https://pubmed.ncbi.nlm.nih.gov/32663219/"
     }
-  ],
-  "cast": "Starring Pyra, a CA1 pyramidal neuron made of glass; Mo, a lab mouse; and Dodgy Dot, a fabricated data point in sunglasses."
+  ]
 }
