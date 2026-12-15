@@ -103,8 +103,7 @@ export function initIntegrityO(wrap: HTMLElement) {
     // a light core running inside each arc, visible through the glass
     const inner = new THREE.Mesh(new THREE.TorusGeometry(R, 0.035, 12, 96, arc), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.4), toneMapped: false, transparent: true, opacity: 0.35 }));
     inner.rotation.z = m.rotation.z; g.add(inner);
-    const mid = THREE.MathUtils.degToRad(90 - (a0 + a1) / 2);
-    return { g, mat, inner, dir: new THREE.Vector3(Math.cos(mid), Math.sin(mid), 0), k: 0 };
+    return { g, mat, inner, k: 0 };
   });
 
   // glints: a few bright particles orbiting just outside the ring
@@ -134,11 +133,13 @@ export function initIntegrityO(wrap: HTMLElement) {
     segs.forEach((s, i) => {
       const target = i === hover ? 1 : i === active ? 0.8 : 0;
       s.k += (target - s.k) * f;
-      s.g.position.copy(s.dir).multiplyScalar(s.k * 0.12); s.g.position.z = s.k * 0.35;
-      s.mat.emissiveIntensity = 0.05 + s.k * 0.45;
+      // lift toward the viewer, but scale back so the projected radius stays exactly on the circle
+      const z = s.k * 0.3; s.g.position.set(0, 0, z); s.g.scale.setScalar((camera.position.z - z) / camera.position.z);
+      s.mat.emissiveIntensity = 0.05 + s.k * 0.6;
       (s.inner.material as THREE.MeshBasicMaterial).opacity = 0.25 + s.k * 0.75;
     });
-    ring.rotation.y += (px * 0.5 - ring.rotation.y) * f * 0.6; ring.rotation.x += (py * 0.4 - ring.rotation.x) * f * 0.6;
+    // a whisper of tilt only: a stronger tilt would turn the O into an ellipse
+    ring.rotation.y += (px * 0.12 - ring.rotation.y) * f * 0.6; ring.rotation.x += (py * 0.1 - ring.rotation.x) * f * 0.6;
     lens.rotation.z = ring.rotation.y * 0.5;
     coreMat.uniforms.uTime.value = t; coreMat.uniforms.uActive.value = active; coreMat.uniforms.uHover.value = hover;
     gs.forEach((g, i) => { g.a += dt * g.s; gp[i * 3] = Math.cos(g.a) * g.r; gp[i * 3 + 1] = Math.sin(g.a) * g.r; gp[i * 3 + 2] = g.z; });

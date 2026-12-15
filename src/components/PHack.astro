@@ -1,0 +1,175 @@
+---
+/**
+ * Satire panel at the end of the analysis walkthrough: a big "P-hack" button that walks
+ * through classic questionable research practices while a fake p-value drops below 0.05,
+ * then sends the visitor to the integrity page. Nothing here touches or alters the real
+ * recording above; every number in this panel is invented for the joke and labelled so.
+ */
+import Label from './Label.astro';
+import { url } from '../lib/url';
+const steps = [
+  { p: 0.231, msg: 'Running the pre-registered test…', tag: 'honest' },
+  { p: 0.142, msg: 'Excluding the ROIs that “looked weird”', tag: 'cherry-picking' },
+  { p: 0.097, msg: 'Recording three more mice, then checking again', tag: 'optional stopping' },
+  { p: 0.071, msg: 'Switching to a one-tailed test', tag: 'HARKing' },
+  { p: 0.058, msg: 'Removing mouse #4 (it was a Monday)', tag: 'outlier removal' },
+  { p: 0.052, msg: 'Trying 46 other tests and keeping the best one', tag: 'multiple comparisons' },
+  { p: 0.049, msg: 'Rounding generously', tag: 'creative reporting' },
+];
+---
+<section class="ph theme-dark" data-ph aria-labelledby="ph-h" data-target={url('/integrity/?from=p-hack')}>
+  <div class="ph__card">
+    <div class="ph__copy">
+      <p class="eyebrow">Analysis shortcut</p>
+      <h3 id="ph-h">Results not significant?</h3>
+      <p class="muted">Deadline tomorrow, reviewers waiting, and p stubbornly above 0.05? Our pipeline has a button for that.</p>
+      <Label kind="placeholder" text="Satire · invented numbers · real data untouched" />
+    </div>
+
+    <div class="ph__console">
+      <div class="ph__meter" aria-live="polite">
+        <span class="mono ph__p-label">p =</span>
+        <span class="ph__p" data-ph-p>0.231</span>
+        <span class="ph__verdict mono" data-ph-verdict>n.s.</span>
+      </div>
+      <div class="ph__bar" aria-hidden="true"><i data-ph-fill></i><b class="ph__line" title="0.05"></b></div>
+      <ol class="ph__log mono" data-ph-log role="list" aria-label="What the button does"></ol>
+      <button class="ph__btn" data-ph-btn type="button">
+        <span class="ph__btn-cap">
+          <span class="ph__btn-main">P-HACK</span>
+          <span class="ph__btn-sub">make everything statistically significant</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ph__busted" data-ph-busted hidden role="alertdialog" aria-labelledby="ph-busted-h" aria-describedby="ph-busted-p">
+    <div class="ph__busted-in">
+      <p class="ph__stamp mono">p &lt; 0.05 ✓</p>
+      <h3 id="ph-busted-h">Nice try.</h3>
+      <p id="ph-busted-p">That is exactly how false findings are made. At AG Zott, this button does not exist. Taking you to our code of conduct…</p>
+      <a class="btn btn--primary" href={url('/integrity/?from=p-hack')} data-ph-go>Show me why <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <script type="application/json" data-ph-steps set:html={JSON.stringify(steps)} />
+</section>
+
+<script>
+  const motionOK = () => document.documentElement.dataset.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-ph]').forEach((root) => {
+    const steps: { p: number; msg: string; tag: string }[] = JSON.parse(root.querySelector('[data-ph-steps]')!.textContent || '[]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-ph-btn]')!;
+    const pEl = root.querySelector<HTMLElement>('[data-ph-p]')!, verdict = root.querySelector<HTMLElement>('[data-ph-verdict]')!;
+    const fill = root.querySelector<HTMLElement>('[data-ph-fill]')!, log = root.querySelector<HTMLElement>('[data-ph-log]')!;
+    const busted = root.querySelector<HTMLElement>('[data-ph-busted]')!, go = root.querySelector<HTMLAnchorElement>('[data-ph-go]')!;
+    const target = root.dataset.target!;
+    const setP = (p: number) => {
+      pEl.textContent = p.toFixed(3);
+      fill.style.width = `${Math.min(100, (p / 0.25) * 100)}%`;
+      const sig = p < 0.05;
+      root.classList.toggle('is-sig', sig); verdict.textContent = sig ? 'SIGNIFICANT' : 'n.s.';
+    };
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, motionOK() ? ms : Math.min(ms, 120)));
+    const tween = (from: number, to: number, ms: number) => new Promise<void>((done) => {
+      if (!motionOK()) { setP(to); return done(); }
+      const t0 = performance.now();
+      const tick = (now: number) => { const k = Math.min(1, (now - t0) / ms); setP(from + (to - from) * (1 - Math.pow(1 - k, 3)) + (k < 1 ? (Math.random() - 0.5) * 0.01 : 0)); k < 1 ? requestAnimationFrame(tick) : done(); };
+      requestAnimationFrame(tick);
+    });
+    let running = false;
+    btn.addEventListener('click', async () => {
+      if (running) return; running = true;
+      btn.disabled = true; root.classList.add('is-running'); log.innerHTML = '';
+      let cur = steps[0].p;
+      for (const s of steps) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="ph__tick">›</span> ${s.msg} <em>${s.tag}</em>`;
+        log.appendChild(li); log.scrollTop = log.scrollHeight;
+        await tween(cur, s.p, 650); cur = s.p;
+        await wait(380);
+      }
+      root.classList.add('is-glitch');
+      await wait(1100);
+      busted.hidden = false; go.focus();
+      root.classList.add('is-busted');
+      await wait(3200);
+      location.href = target;
+    });
+  });
+</script>
+
+<style>
+  .ph { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 clamp(var(--s2), 4vw, var(--s5)) var(--s7); background: transparent; }
+  .ph__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s5); align-items: center; padding: var(--s5);
+    border-radius: 24px; border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); overflow: hidden;
+    background:
+      radial-gradient(600px 300px at 85% 110%, color-mix(in srgb, var(--red) 22%, transparent), transparent 70%),
+      linear-gradient(160deg, color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--bg-2) 92%, transparent));
+    backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 80px -40px rgba(0,0,0,.6); }
+  .ph__copy h3 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: var(--s2); }
+  .ph__copy p { margin-bottom: var(--s3); }
+
+  .ph__console { display: grid; gap: 14px; padding: var(--s3); border-radius: 18px; background: rgba(2, 10, 14, .65); border: 1px solid var(--line); }
+  .ph__meter { display: flex; align-items: baseline; gap: 12px; }
+  .ph__p-label { color: var(--text-3); font-size: 1.1rem; }
+  .ph__p { font-family: var(--font-serif); font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); transition: color .3s; }
+  .ph__verdict { margin-left: auto; font-size: .8rem; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-3); transition: all .3s; }
+  .is-sig .ph__p { color: var(--red); }
+  .is-sig .ph__verdict { color: #fff; background: var(--red); border-color: var(--red); }
+  .ph__bar { position: relative; height: 8px; border-radius: 8px; background: var(--line); overflow: visible; }
+  .ph__bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; width: 92%; background: linear-gradient(90deg, var(--red), var(--amber)); transition: width .1s linear; }
+  .ph__line { position: absolute; left: 20%; top: -6px; bottom: -6px; width: 2px; background: var(--text); opacity: .7; }
+  .ph__line::after { content: '0.05'; position: absolute; top: -18px; left: -12px; font: .62rem var(--font-mono); color: var(--text-3); }
+  .ph__log { list-style: none; margin: 0; padding: 0; min-height: 0; max-height: 190px; overflow: auto; font-size: .78rem; color: var(--text-2); display: grid; gap: 4px; }
+  .ph__log:empty { display: none; }
+  .ph__log :global(li) { animation: ph-in .35s var(--ease) both; }
+  .ph__log :global(em) { font-style: normal; color: var(--amber); margin-left: 6px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+  .ph__log :global(.ph__tick) { color: var(--red); }
+  @keyframes ph-in { from { opacity: 0; transform: translateX(-6px); } }
+
+  /* the big glossy button */
+  .ph__btn { --d: 10px; position: relative; justify-self: stretch; border: 0; padding: 0 0 var(--d); border-radius: 18px; cursor: pointer;
+    background: #7d1606; box-shadow: 0 22px 40px -18px rgba(255, 60, 30, .65); transition: transform .12s; }
+  .ph__btn-cap { display: grid; gap: 4px; place-items: center; padding: 22px 20px 20px; border-radius: 18px; transform: translateY(calc(-1 * var(--d)));
+    background: radial-gradient(120% 140% at 30% 0%, #ff8a6a 0%, #ff3b1f 38%, #c41d06 100%);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -6px 14px rgba(120, 10, 0, .45); transition: transform .12s; position: relative; overflow: hidden; }
+  .ph__btn-cap::before { content: ''; position: absolute; left: 8%; right: 8%; top: 6px; height: 40%; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0)); }
+  .ph__btn-main { font: 800 clamp(1.8rem, 3.4vw, 2.5rem) var(--font-sans); letter-spacing: .14em; color: #fff; text-shadow: 0 2px 0 rgba(120, 10, 0, .5); position: relative; }
+  .ph__btn-sub { font-size: .82rem; color: rgba(255, 255, 255, .9); position: relative; }
+  .ph__btn:hover .ph__btn-cap { transform: translateY(calc(-1 * var(--d) + 2px)); }
+  .ph__btn:active .ph__btn-cap, .ph__btn:disabled .ph__btn-cap { transform: translateY(-2px); }
+  .ph__btn:disabled { cursor: progress; }
+  .ph__btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ph:not(.is-running) .ph__btn { animation: ph-pulse 2.4s infinite; }
+  }
+  @keyframes ph-pulse { 0%, 100% { box-shadow: 0 22px 40px -18px rgba(255, 60, 30, .65), 0 0 0 0 rgba(255, 70, 40, .35); } 50% { box-shadow: 0 22px 40px -18px rgba(255, 60, 30, .65), 0 0 0 14px rgba(255, 70, 40, 0); } }
+
+  /* glitch: the panel starts to fall apart */
+  .is-glitch .ph__card { animation: ph-glitch .9s steps(2) both; }
+  .is-glitch .ph__card::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: repeating-linear-gradient(0deg, rgba(255,40,40,.12) 0 2px, transparent 2px 5px); animation: ph-scan .3s linear infinite; }
+  @keyframes ph-glitch {
+    0% { transform: none; filter: none; } 20% { transform: translate(-4px, 2px) skewX(-2deg); filter: hue-rotate(40deg) saturate(2); }
+    40% { transform: translate(5px, -3px); filter: invert(.15) contrast(1.4); } 60% { transform: translate(-2px, 1px) skewX(3deg); filter: hue-rotate(-60deg); }
+    80% { transform: translate(3px, 0); filter: blur(1px) contrast(1.6); } 100% { transform: none; filter: grayscale(.6) brightness(.6); } }
+  @keyframes ph-scan { to { background-position: 0 10px; } }
+
+  .ph__busted { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--s3);
+    background: radial-gradient(circle at 50% 40%, rgba(80, 8, 0, .82), rgba(3, 10, 14, .95)); backdrop-filter: blur(8px); }
+  .ph__busted[hidden] { display: none; }
+  .ph__busted-in { max-width: 520px; text-align: center; animation: ph-pop .5s var(--ease) both; }
+  .ph__busted-in h3 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin-bottom: var(--s2); }
+  .ph__busted-in p { color: var(--text-2); margin-inline: auto; }
+  .ph__stamp { display: inline-block; font-size: 1.1rem; letter-spacing: .1em; color: var(--red); border: 3px solid var(--red); padding: 6px 14px; border-radius: 6px;
+    transform: rotate(-8deg); margin-bottom: var(--s3); text-decoration: line-through; text-decoration-thickness: 3px; }
+  @keyframes ph-pop { from { opacity: 0; transform: scale(.94); } }
+
+  .ph__card > * { min-width: 0; }
+  .ph__copy :global(.label) { white-space: normal; }
+  @media (max-width: 860px) {
+    .ph__card { grid-template-columns: minmax(0, 1fr); padding: var(--s3); gap: var(--s3); }
+    .ph__console { padding: var(--s2); }
+    .ph__btn-sub { font-size: .74rem; text-align: center; }
+  }
+</style>

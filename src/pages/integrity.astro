@@ -10,7 +10,23 @@ import { url } from '../lib/url';
 const { creed, principles, enemy, practices, practicesVerified, speakUp, sources } = integrity;
 ---
 <Base title="Scientific integrity" description="Our code of conduct: why AG Zott holds itself to the highest standards of research integrity, and why false data is the enemy of science.">
-  <PageHeader eyebrow="Integrity & code of conduct" title="Truth is the only result that counts" lead={creed} />
+  <PageHeader eyebrow="Integrity & code of conduct" title="Truth is the only result that counts" lead={creed}>
+  <aside class="phack-note" data-phack-note hidden aria-live="polite">
+    <div class="phack-note__in">
+      <p class="phack-note__stamp mono">p-hack attempt detected</p>
+      <p>You just pressed the P-hack button. Every step it took (cherry-picking cells, adding mice until it works, switching tests, dropping “outliers”) is a real way false findings get made. Here is why that button will never exist in our lab.</p>
+      <button class="btn btn--sm" type="button" data-phack-close>Got it</button>
+    </div>
+  </aside>
+  <script>
+    const note = document.querySelector<HTMLElement>('[data-phack-note]');
+    if (note && new URLSearchParams(location.search).get('from') === 'p-hack') {
+      note.hidden = false;
+      note.querySelector('[data-phack-close]')?.addEventListener('click', () => { note.hidden = true; history.replaceState(null, '', location.pathname); });
+    }
+  </script>
+
+  </PageHeader>
 
   <PrinciplesGlass principles={principles} statement={integrity.statement} />
 
@@ -99,6 +115,13 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
 </Base>
 
 <style>
+  .phack-note { margin-top: var(--s4); border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); border-radius: 14px;
+    background: color-mix(in srgb, var(--red) 7%, var(--surface)); box-shadow: var(--shadow-md); }
+  .phack-note[hidden] { display: none; }
+  .phack-note__in { display: flex; gap: var(--s3); align-items: center; padding: var(--s3); flex-wrap: wrap; }
+  .phack-note__in p { margin: 0; flex: 1 1 420px; color: var(--text-2); }
+  .phack-note__stamp { flex: 0 0 auto !important; color: var(--red) !important; border: 2px solid var(--red); padding: 4px 10px; border-radius: 6px; transform: rotate(-4deg);
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
   .practice__icon :global(.icon), .speak__icon :global(.icon) { width: 34px; height: 34px; stroke-width: 2.4; }
   .speak__icon :global(.icon) { width: 48px; height: 48px; }
 
