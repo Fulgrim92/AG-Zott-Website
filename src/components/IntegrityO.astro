@@ -24,6 +24,8 @@ for (const w of words) { if ((cur + ' ' + w).trim().length > 14) { lines.push(cu
 if (cur.trim()) lines.push(cur.trim());
 const uid = size;
 ---
+<div class:list={['io-wrap', `io-wrap--${size}`]} data-io-glass={size === 'lg' ? '' : undefined}>
+{size === 'lg' && <canvas class="io-canvas" aria-hidden="true"></canvas>}
 <svg class:list={['io', `io--${size}`]} viewBox="-20 -20 640 640" role={size === 'lg' ? 'img' : undefined}
   aria-label={size === 'lg' ? `${kicker} ${text} Eight principles: ${principles.map((p) => p.keyword).join(', ')}.` : undefined}
   aria-hidden={size === 'sm' ? 'true' : undefined}>
@@ -51,8 +53,28 @@ const uid = size;
     <text x={C} y={C} text-anchor="middle" dominant-baseline="central" class="io__mini" data-pg-mini>{principles[0].n}</text>
   )}
 </svg>
+</div>
+<script>
+    const w = document.querySelector<HTMLElement>('[data-io-glass]');
+    if (w) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; io.disconnect();
+        import('../scripts/integrityO').then((m) => m.initIntegrityO(w)).catch(() => {});
+      }, { rootMargin: '300px 0px' });
+      io.observe(w);
+    }
+  </script>
 <style>
-  .io { display: block; width: 100%; height: auto; overflow: visible; }
+  .io-wrap { position: relative; }
+  .io { display: block; width: 100%; height: auto; overflow: visible; position: relative; }
+  .io-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* glass mode: the canvas paints the ring and core, the SVG keeps labels and links */
+  .io-wrap.is-glass .io__arc, .io-wrap.is-glass .io__outer { opacity: 0 !important; }
+  .io-wrap.is-glass .io__core { fill: transparent; stroke: transparent; }
+  .io-wrap.is-glass .io__inner { stroke: rgba(255, 255, 255, .14); }
+  .io-wrap.is-glass .io__line, .io-wrap.is-glass .io__kicker { paint-order: stroke; stroke: rgba(3, 14, 20, .5); stroke-width: 5px; stroke-linejoin: round; }
+  .io-wrap.is-glass .io__num { fill: rgba(233, 241, 243, .75); }
+  .io-wrap.is-glass .io__kw { opacity: .85; }
   .io__core { stroke: color-mix(in srgb, var(--glow) 20%, transparent); stroke-width: 1; }
   .io__inner { fill: none; stroke: color-mix(in srgb, var(--glow) 25%, transparent); stroke-width: 1; stroke-dasharray: 2 7; transform-origin: 300px 300px; }
   .io__outer { fill: none; stroke: color-mix(in srgb, var(--text) 10%, transparent); stroke-width: 1; }
