@@ -8,7 +8,9 @@
       "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show.",
       "icon": "shield",
       "symbol": "Sealed in glass",
-      "demo": "The raw recording is held in glass: anyone can see it, nothing can reach in and alter it."
+      "demo": "The raw recording is held in glass: anyone can see it, nothing can reach in and alter it.",
+      "keyword": "Untouched",
+      "accent": "#5fd3c6"
     },
     {
       "n": "II",
@@ -16,7 +18,9 @@
       "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record.",
       "icon": "errorbars",
       "symbol": "The honest spread",
-      "demo": "Real measurements keep their error bars. The tidy red line they could be bent into dissolves; the true spread stays."
+      "demo": "Real measurements keep their error bars. The tidy red line they could be bent into dissolves; the true spread stays.",
+      "keyword": "Honest",
+      "accent": "#8ff0c5"
     },
     {
       "n": "III",
@@ -24,7 +28,9 @@
       "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported.",
       "icon": "eye",
       "symbol": "Open the frame",
-      "demo": "A crop around two convenient cells widens until every cell, trial and animal is back in view."
+      "demo": "A crop around two convenient cells widens until every cell, trial and animal is back in view.",
+      "keyword": "Complete",
+      "accent": "#c9b6ff"
     },
     {
       "n": "IV",
@@ -32,7 +38,9 @@
       "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it.",
       "icon": "chain",
       "symbol": "Wired to the source",
-      "demo": "Each figure is connected to its raw file through versioned steps. Signals run forward to build it and back to verify it."
+      "demo": "Each figure is connected to its raw file through versioned steps. Signals run forward to build it and back to verify it.",
+      "keyword": "Traceable",
+      "accent": "#9be8ff"
     },
     {
       "n": "V",
@@ -40,7 +48,9 @@
       "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest.",
       "icon": "doubt",
       "symbol": "The lens turns inward",
-      "demo": "We sweep our own results first. When the lens finds an error, it is corrected before anyone else has to."
+      "demo": "We sweep our own results first. When the lens finds an error, it is corrected before anyone else has to.",
+      "keyword": "Self-critical",
+      "accent": "#ffb59a"
     },
     {
       "n": "VI",
@@ -48,7 +58,9 @@
       "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives.",
       "icon": "mouse",
       "symbol": "Replace · Reduce · Refine",
-      "demo": "The 3Rs as three interlocked rings around the animals whose welfare we are responsible for."
+      "demo": "The 3Rs as three interlocked rings around the animals whose welfare we are responsible for.",
+      "keyword": "Humane",
+      "accent": "#ff9fc0"
     },
     {
       "n": "VII",
@@ -56,7 +68,9 @@
       "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here.",
       "icon": "people",
       "symbol": "Every node counts",
-      "demo": "Each contribution is connected to the result, and the light reaches each one in turn."
+      "demo": "Each contribution is connected to the result, and the light reaches each one in turn.",
+      "keyword": "Fair",
+      "accent": "#ffc98a"
     },
     {
       "n": "VIII",
@@ -64,7 +78,9 @@
       "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal.",
       "icon": "speak",
       "symbol": "One voice, every point",
-      "demo": "A single signal travels across the whole field. Speaking up is how science corrects itself."
+      "demo": "A single signal travels across the whole field. Speaking up is how science corrects itself.",
+      "keyword": "Outspoken",
+      "accent": "#ffd27a"
     }
   ],
   "enemy": {
@@ -165,5 +181,9 @@
       "label": "The ARRIVE guidelines 2.0 for reporting animal research (Percie du Sert et al., 2020)",
       "href": "https://pubmed.ncbi.nlm.nih.gov/32663219/"
     }
-  ]
+  ],
+  "statement": {
+    "kicker": "AG Zott",
+    "text": "is known for its scientific integrity."
+  }
 }

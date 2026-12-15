@@ -1,0 +1,76 @@
+---
+/**
+ * The "O": a circular reference point for the eight principles. The lab statement sits in
+ * the centre; each principle is one coloured segment of the ring, labelled with its keyword.
+ * Segments link to their scene and light up as the visitor scrolls (src/scripts/principles.ts).
+ */
+interface P { n: string; keyword: string; title: string; accent: string }
+interface Props { principles: P[]; kicker: string; text: string; size?: 'lg' | 'sm' }
+const { principles, kicker, text, size = 'lg' } = Astro.props;
+const C = 300, R = 238, n = principles.length, step = 360 / n, gap = size === 'lg' ? 3 : 5;
+const pol = (r: number, a: number) => { const t = ((a - 90) * Math.PI) / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)].map((v) => v.toFixed(2)); };
+const arc = (r: number, a0: number, a1: number, rev = false) => {
+  const [x0, y0] = pol(r, rev ? a1 : a0), [x1, y1] = pol(r, rev ? a0 : a1);
+  return `M ${x0} ${y0} A ${r} ${r} 0 0 ${rev ? 0 : 1} ${x1} ${y1}`;
+};
+const segs = principles.map((p, i) => {
+  const a0 = i * step + gap, a1 = (i + 1) * step - gap, mid = (a0 + a1) / 2;
+  const bottom = mid > 90 && mid < 270;
+  return { ...p, i, d: arc(R, a0, a1), label: arc(bottom ? R + 52 : R + 40, a0 - 6, a1 + 6, bottom), num: pol(R - 52, mid) };
+});
+// words of the statement, broken into lines that fit inside the ring
+const words = text.split(' '); const lines: string[] = []; let cur = '';
+for (const w of words) { if ((cur + ' ' + w).trim().length > 14) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
+if (cur.trim()) lines.push(cur.trim());
+const uid = size;
+---
+<svg class:list={['io', `io--${size}`]} viewBox="-20 -20 640 640" role={size === 'lg' ? 'img' : undefined}
+  aria-label={size === 'lg' ? `${kicker} ${text} Eight principles: ${principles.map((p) => p.keyword).join(', ')}.` : undefined}
+  aria-hidden={size === 'sm' ? 'true' : undefined}>
+  <defs>
+    {segs.map((s) => <path id={`io-${uid}-l${s.i}`} d={s.label} fill="none" />)}
+    <radialGradient id={`io-${uid}-core`} cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#14414f" /><stop offset="100%" stop-color="#061820" /></radialGradient>
+  </defs>
+  <circle cx={C} cy={C} r={R - 22} fill={`url(#io-${uid}-core)`} class="io__core" />
+  <circle cx={C} cy={C} r={R - 36} class="io__inner" />
+  <circle cx={C} cy={C} r={R + 22} class="io__outer" />
+  {segs.map((s) => (
+    <a href={`#pg-step-${s.i}`} class="io__seg" data-pg-seg data-i={s.i} style={`--c:${s.accent}`} aria-label={size === 'lg' ? `${s.n}. ${s.title}` : undefined} tabindex={size === 'sm' ? -1 : undefined}>
+      <path d={s.d} class="io__arc" />
+      <path d={s.d} class="io__hit" />
+      {size === 'lg' && <text class="io__kw"><textPath href={`#io-${uid}-l${s.i}`} startOffset="50%" text-anchor="middle">{s.keyword}</textPath></text>}
+      {size === 'lg' && <text x={s.num[0]} y={s.num[1]} class="io__num" text-anchor="middle" dominant-baseline="central">{s.n}</text>}
+    </a>
+  ))}
+  {size === 'lg' ? (
+    <g class="io__text">
+      <text x={C} y={C - 20 - (lines.length - 1) * 22} text-anchor="middle" class="io__kicker">{kicker}</text>
+      {lines.map((l, k) => <text x={C} y={C + 22 + k * 44 - (lines.length - 1) * 22} text-anchor="middle" class="io__line">{l}</text>)}
+    </g>
+  ) : (
+    <text x={C} y={C} text-anchor="middle" dominant-baseline="central" class="io__mini" data-pg-mini>{principles[0].n}</text>
+  )}
+</svg>
+<style>
+  .io { display: block; width: 100%; height: auto; overflow: visible; }
+  .io__core { stroke: color-mix(in srgb, var(--glow) 20%, transparent); stroke-width: 1; }
+  .io__inner { fill: none; stroke: color-mix(in srgb, var(--glow) 25%, transparent); stroke-width: 1; stroke-dasharray: 2 7; transform-origin: 300px 300px; }
+  .io__outer { fill: none; stroke: color-mix(in srgb, var(--text) 10%, transparent); stroke-width: 1; }
+  .io__arc { fill: none; stroke: var(--c); stroke-width: 30; opacity: .35; transition: opacity .4s, stroke-width .4s; }
+  .io--sm .io__arc { stroke-width: 70; }
+  .io__hit { fill: none; stroke: transparent; stroke-width: 90; }
+  .io__seg { cursor: pointer; outline: none; }
+  .io__kw { font: 500 25px var(--font-serif); fill: var(--c); opacity: .7; letter-spacing: .01em; transition: opacity .4s; }
+  .io__num { font: 500 22px var(--font-serif); fill: var(--text-2); transition: fill .4s; }
+  .io__seg:hover .io__arc, .io__seg:focus-visible .io__arc, .io__seg.is-on .io__arc { opacity: 1; stroke-width: 38; }
+  .io--sm .io__seg.is-on .io__arc { stroke-width: 84; }
+  .io__seg:hover .io__kw, .io__seg:focus-visible .io__kw, .io__seg.is-on .io__kw { opacity: 1; }
+  .io__seg.is-on .io__num, .io__seg:hover .io__num { fill: var(--c); }
+  .io__seg:focus-visible .io__arc { stroke: #fff; }
+  .io__kicker { font: 600 22px var(--font-sans); letter-spacing: .22em; text-transform: uppercase; fill: var(--glow); }
+  .io__line { font: 400 40px var(--font-serif); fill: var(--text); letter-spacing: -.01em; }
+  .io__mini { font: 500 170px var(--font-serif); fill: var(--text); }
+  @media (prefers-reduced-motion: no-preference) { .io__inner { animation: io-spin 60s linear infinite; } }
+  :global(html[data-motion='off']) .io__inner { animation: none; }
+  @keyframes io-spin { to { transform: rotate(360deg); } }
+</style>

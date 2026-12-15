@@ -335,12 +335,22 @@ export function initPrinciples(root: HTMLElement) {
   const who = bubble.querySelector<HTMLElement>('[data-pg-who]')!;
   const line = bubble.querySelector<HTMLElement>('[data-pg-line]')!;
   const dots = [...stage.querySelectorAll<HTMLElement>('[data-pg-dot]')];
+  const segs = [...root.querySelectorAll<SVGElement>('[data-pg-seg]')];
+  const head = stage.querySelector<HTMLElement>('[data-pg-head]');
+  const kw = stage.querySelector<HTMLElement>('[data-pg-kw]'), ttl = stage.querySelector<HTMLElement>('[data-pg-title]');
+  const mini = stage.querySelector<SVGTextElement>('[data-pg-mini]');
   let active = -1;
 
   const setText = (i: number) => {
     const s = steps[i];
-    const swap = () => { who.textContent = s.dataset.symbol ?? ''; line.textContent = s.dataset.demo ?? ''; };
-    if (motionOK()) gsap.timeline().to(bubble, { opacity: 0, duration: 0.2, onComplete: swap }).to(bubble, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+    const swap = () => {
+      who.textContent = s.dataset.symbol ?? ''; line.textContent = s.dataset.demo ?? '';
+      if (kw) kw.textContent = s.dataset.kw ?? ''; if (ttl) ttl.textContent = s.dataset.title ?? ''; if (mini) mini.textContent = s.dataset.n ?? '';
+    };
+    const c = s.style.getPropertyValue('--c');
+    head?.style.setProperty('--c', c); stage.style.setProperty('--c', c);
+    segs.forEach((g) => g.classList.toggle('is-on', g.dataset.i === String(i)));
+    if (motionOK()) gsap.timeline().to([bubble, head], { opacity: 0, duration: 0.2, onComplete: swap }).to([bubble, head], { opacity: 1, duration: 0.5, ease: 'power2.out' });
     else swap();
     dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
     steps.forEach((st, k) => st.classList.toggle('is-active', k === i));
@@ -431,6 +441,8 @@ export function initPrinciples(root: HTMLElement) {
     for (const e of es) if (e.isIntersecting) activate(steps.indexOf(e.target as HTMLElement));
   }, { rootMargin: matchMedia('(max-width: 899px)').matches ? '-70% 0px -22% 0px' : '-45% 0px -45% 0px' });
   steps.forEach((s) => io.observe(s));
+  const jump = (k: number) => steps[k].scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: matchMedia('(max-width: 899px)').matches ? 'end' : 'center' });
+  root.querySelectorAll<HTMLElement>('[data-pg-jump], [data-pg-seg]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jump(+(a.dataset.pgJump ?? a.dataset.i ?? 0)); }));
   dots.forEach((d, k) => d.addEventListener('click', () => steps[k].scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: matchMedia('(max-width: 899px)').matches ? 'end' : 'center' })));
   activate(0);
 }
