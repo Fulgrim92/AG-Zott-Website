@@ -3,9 +3,10 @@
  * Satire panel at the end of the analysis walkthrough: a big "P-hack" button that walks
  * through classic questionable research practices while a fake p-value drops below 0.05,
  * then sends the visitor to the integrity page. Nothing here touches or alters the real
- * recording above; every number in this panel is invented for the joke and labelled so.
+ * recording above; every number in this panel is invented for the joke. It carries no satire
+ * label on purpose, so the joke is not given away; the "Nice try" screen and the integrity
+ * page that follows explain it.
  */
-import Label from './Label.astro';
 import { url } from '../lib/url';
 const steps = [
   { p: 0.231, msg: 'Running the pre-registered test…', tag: 'honest' },
@@ -23,7 +24,6 @@ const steps = [
       <p class="eyebrow">Analysis shortcut</p>
       <h3 id="ph-h">Results not significant?</h3>
       <p class="muted">Deadline tomorrow, reviewers waiting, and p stubbornly above 0.05? Our pipeline has a button for that.</p>
-      <Label kind="placeholder" text="Satire · invented numbers · real data untouched" />
     </div>
 
     <div class="ph__console">
