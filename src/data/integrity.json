@@ -1,0 +1,119 @@
+{
+  "_note": "Content for /integrity/. The principles and the three forms of misconduct follow the DFG Code of Conduct and the ALLEA European Code. The lab practices under 'practices' are a DRAFT: the PI must confirm each one matches what the lab actually does before 'practicesVerified' is set to true.",
+  "creed": "A result is only worth something if it is true. Everything we publish rests on that single commitment.",
+  "principles": [
+    {
+      "n": "I",
+      "title": "The data are sacred",
+      "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show."
+    },
+    {
+      "n": "II",
+      "title": "Honesty over elegance",
+      "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record."
+    },
+    {
+      "n": "III",
+      "title": "Show the whole picture",
+      "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported."
+    },
+    {
+      "n": "IV",
+      "title": "Everything can be traced",
+      "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it."
+    },
+    {
+      "n": "V",
+      "title": "Doubt ourselves first",
+      "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest."
+    },
+    {
+      "n": "VI",
+      "title": "Respect for the animals",
+      "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives."
+    },
+    {
+      "n": "VII",
+      "title": "Credit is earned and shared",
+      "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here."
+    },
+    {
+      "n": "VIII",
+      "title": "Speak up, without fear",
+      "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal."
+    }
+  ],
+  "enemy": {
+    "title": "The enemy is false data",
+    "lead": "Fabricated or manipulated results do not stay in one paper. They mislead other labs, waste years of work and funding, cost animals' lives for nothing and, in Alzheimer's research, can steer patients' hopes toward treatments built on sand. That is why we name the enemy plainly.",
+    "forms": [
+      {
+        "term": "Fabrication",
+        "def": "Making up data or results, such as inventing a recording, a cell count or an animal that never existed."
+      },
+      {
+        "term": "Falsification",
+        "def": "Manipulating materials, equipment, processes or images, or changing and leaving out data, so that the record no longer reflects what happened. Splicing blots, cloning image regions and quietly dropping inconvenient trials all belong here."
+      },
+      {
+        "term": "Plagiarism",
+        "def": "Using other people's work or ideas without proper credit."
+      }
+    ],
+    "grey": "Just as corrosive are the quieter practices: p-hacking, selective reporting, undisclosed changes of analysis, and image adjustments that alter what the data say. We treat them with the same seriousness."
+  },
+  "practicesVerified": false,
+  "practices": [
+    {
+      "title": "Raw data stay untouched",
+      "text": "Original two-photon videos, electrophysiology traces and histology scans are stored read-only and archived for at least ten years, as the DFG Code requires."
+    },
+    {
+      "title": "Analysis as code",
+      "text": "Processing is done with version-controlled scripts, so every step from raw file to figure can be re-run. Manual steps are logged."
+    },
+    {
+      "title": "Rules before results",
+      "text": "Inclusion and exclusion criteria, ROI selection and statistical tests are defined before the data are examined."
+    },
+    {
+      "title": "Blinded, then checked again",
+      "text": "Genotype and treatment are hidden during scoring and analysis wherever the experiment allows, and key results are re-analysed by a second lab member before submission."
+    },
+    {
+      "title": "Honest images",
+      "text": "Brightness and contrast changes are applied to the whole image and to controls alike, and are reported. Nothing is added, removed, cloned or moved within an image."
+    },
+    {
+      "title": "Open where we can",
+      "text": "Data and code accompanying publications are shared following FAIR principles, within the limits of data protection."
+    }
+  ],
+  "speakUp": "If you have a concern about any of our work, please raise it. Talk to the PI or any senior lab member, or contact TUM's ombudspersons for good scientific practice confidentially. Outside the university, the German Research Ombudsman is also available to anyone.",
+  "sources": [
+    {
+      "label": "DFG: Guidelines for Safeguarding Good Research Practice (Code of Conduct)",
+      "href": "https://www.dfg.de/en/basics-topics/basics-and-principles-of-funding/good-research-practice/code-of-conduct"
+    },
+    {
+      "label": "DFG portal “Research Integrity” (all 19 guidelines with commentary)",
+      "href": "https://www.wissenschaftliche-integritaet.de/en/preamble-395306"
+    },
+    {
+      "label": "ALLEA: The European Code of Conduct for Research Integrity (revised edition 2023)",
+      "href": "https://allea.org/code-of-conduct/"
+    },
+    {
+      "label": "TUM: Good scientific practice and ombudspersons",
+      "href": "https://www.gs.tum.de/en/gs/during-the-doctorate/good-scientific-practice/"
+    },
+    {
+      "label": "Ombudsman für die Wissenschaft (German Research Ombudsman), via DFG",
+      "href": "https://dfg.de/en/basics-topics/basics-and-principles-of-funding/good-scientific-practice/ombudsman"
+    },
+    {
+      "label": "The ARRIVE guidelines 2.0 for reporting animal research (Percie du Sert et al., 2020)",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/32663219/"
+    }
+  ]
+}

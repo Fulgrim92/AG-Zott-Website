@@ -18,6 +18,7 @@ const lab = [
   { href: '/funding/', label: 'Funding' },
   { href: '/teaching/', label: 'Teaching & theses' },
   { href: '/alumni/', label: 'Alumni' },
+  { href: '/integrity/', label: 'Integrity & code of conduct' },
 ];
 const nav = [
   { href: '/', label: 'Home' },
@@ -25,7 +26,7 @@ const nav = [
   { href: '/team/', label: 'Team' },
   { href: '/papers/', label: 'Publications' },
   { href: '/news/', label: 'News' },
-  { href: '/funding/', label: 'Lab', children: lab, match: ['/funding/', '/teaching/', '/alumni/'] },
+  { href: '/funding/', label: 'Lab', children: lab, match: ['/funding/', '/teaching/', '/alumni/', '/integrity/'] },
   { href: '/contact/', label: 'Contact' },
 ];
 const isActive = (item: { href: string; match?: string[] }) =>
