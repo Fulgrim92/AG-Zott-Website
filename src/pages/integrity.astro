@@ -5,33 +5,14 @@ import integrity from '../data/integrity.json';
 import IntegrityHero from '../components/IntegrityHero.astro';
 import MisconductArt from '../components/MisconductArt.astro';
 import Icon from '../components/Icon.astro';
+import PrinciplesGlass from '../components/PrinciplesGlass.astro';
 import { url } from '../lib/url';
 const { creed, principles, enemy, practices, practicesVerified, speakUp, sources } = integrity;
 ---
 <Base title="Scientific integrity" description="Our code of conduct: why AG Zott holds itself to the highest standards of research integrity, and why false data is the enemy of science.">
-  <PageHeader eyebrow="Integrity & code of conduct" title="Truth is the only result that counts" lead={creed}>
-    <div class="hero-art"><IntegrityHero /></div>
-  </PageHeader>
+  <PageHeader eyebrow="Integrity & code of conduct" title="Truth is the only result that counts" lead={creed} />
 
-  <!-- Principles -->
-  <section class="section section--tight" aria-labelledby="principles-h">
-    <div class="container">
-      <p class="eyebrow">Our code</p>
-      <h2 id="principles-h">Eight principles we do not bend</h2>
-      <p class="muted">Every member of the lab, from student to PI, commits to these principles. They follow the DFG Code of Conduct and the European Code of Conduct for Research Integrity, which bind all research at TUM.</p>
-      <ol class="tenets" role="list">
-        {principles.map((p) => (
-          <li class="tenet" data-reveal>
-            <span class="tenet__badge" aria-hidden="true"><Icon name={p.icon} size={30} /><span class="tenet__n">{p.n}</span></span>
-            <div>
-              <h3>{p.title}</h3>
-              <p class="muted">{p.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <PrinciplesGlass principles={principles} cast={integrity.cast} />
 
   <!-- The enemy -->
   <section class="section theme-dark enemy" aria-labelledby="enemy-h">
@@ -72,6 +53,8 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
   <!-- Practices -->
   <section class="section section--tight" aria-labelledby="practice-h">
     <div class="container">
+      <div class="prac-intro">
+        <div>
       <p class="eyebrow">In practice</p>
       <h2 id="practice-h">How we keep our data honest</h2>
       {!practicesVerified && (
@@ -80,6 +63,9 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
         </p>
       )}
       <p class="muted">From the moment a recording is saved to the day a figure is published, each step leaves a trail that anyone can follow back.</p>
+        </div>
+        <IntegrityHero />
+      </div>
       <ol class="chainlist" role="list">
         {practices.map((p, i) => (
           <li class="card practice" data-reveal>
@@ -113,24 +99,10 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
 </Base>
 
 <style>
-  .tenets { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 var(--s5); }
-  .hero-art { margin-top: var(--s4); }
-  @media (min-width: 1000px) {
-    :global(.page-header__inner) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: var(--s6); align-items: center; }
-    :global(.page-header__inner > *:not(.hero-art)) { grid-column: 1; }
-    .hero-art { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-  }
-  .tenet { display: grid; grid-template-columns: 64px 1fr; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); align-items: start; }
-  .tenet__badge { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; position: relative;
-    background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); }
-  .tenet__badge :global(.icon), .practice__icon :global(.icon), .speak__icon :global(.icon) { width: 34px; height: 34px; stroke-width: 2.4; }
+  .practice__icon :global(.icon), .speak__icon :global(.icon) { width: 34px; height: 34px; stroke-width: 2.4; }
   .speak__icon :global(.icon) { width: 48px; height: 48px; }
-  .tenet__n { position: absolute; right: -6px; bottom: -4px; font-family: var(--font-serif); font-size: .85rem; line-height: 1; color: #fff;
-    background: var(--primary); border-radius: 999px; padding: 3px 6px; min-width: 22px; text-align: center; }
-  .tenet h3 { margin-bottom: var(--s1); }
-  .tenet p { margin: 0; }
 
-  .enemy { overflow: hidden; }
+  .enemy { overflow: hidden; border-top: 1px solid color-mix(in srgb, var(--red) 30%, transparent); }
   .enemy .container { position: relative; z-index: 1; }
   .enemy h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
   .enemy__noise { position: absolute; inset: 0; pointer-events: none; opacity: .5;
@@ -144,6 +116,8 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
   .ffp__x { color: var(--red); font-family: var(--font-sans); font-size: 1rem; }
   .ffp dd { margin: 0; color: var(--text-2); }
   .enemy__grey { color: var(--text-2); }
+  .prac-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--s6); align-items: center; }
+  @media (max-width: 900px) { .prac-intro { grid-template-columns: 1fr; gap: var(--s4); } }
   .ffp__item :global(.mc) { background: color-mix(in srgb, #000 25%, transparent); }
   .stats { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: var(--s3); margin-top: var(--s5); }
   @media (max-width: 900px) { .stats { grid-template-columns: 1fr; } }
@@ -177,5 +151,4 @@ const { creed, principles, enemy, practices, practicesVerified, speakUp, sources
   .sources li { padding: .55em 0; border-top: 1px solid var(--line); font-size: .92rem; }
   .sources li:first-child { border-top: 0; }
   @media (max-width: 860px) { .speak__inner { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .tenet { grid-template-columns: 44px 1fr; gap: var(--s2); } .tenet__n { font-size: 1.5rem; } }
 </style>

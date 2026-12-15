@@ -6,49 +6,65 @@
       "n": "I",
       "title": "The data are sacred",
       "text": "We report what the microscope, the electrode and the section actually show. Never what we hoped, expected or needed them to show.",
-      "icon": "shield"
+      "icon": "shield",
+      "who": "Pyra",
+      "quip": "Raw files are read-only. So is my patience."
     },
     {
       "n": "II",
       "title": "Honesty over elegance",
       "text": "A messy, true result outranks a clean, false one. Inconvenient findings, failed replications and null results are part of the record.",
-      "icon": "errorbars"
+      "icon": "errorbars",
+      "who": "Pyra",
+      "quip": "Yours is prettier. Mine actually happened."
     },
     {
       "n": "III",
       "title": "Show the whole picture",
       "text": "No cherry-picked cells, trials or animals. Every exclusion has a rule, the rule is written down before we look, and it is reported.",
-      "icon": "eye"
+      "icon": "eye",
+      "who": "Pyra",
+      "quip": "Lovely cell. Now show us the other 1,247."
     },
     {
       "n": "IV",
       "title": "Everything can be traced",
       "text": "Every figure can be followed back through versioned code to an untouched raw file. If we cannot retrace it, we do not publish it.",
-      "icon": "chain"
+      "icon": "chain",
+      "who": "Pyra",
+      "quip": "Every figure has a family tree. Ours goes all the way back to the raw file."
     },
     {
       "n": "V",
       "title": "Doubt ourselves first",
       "text": "We look hardest for errors in the results we like most. Blinding, controls and independent re-analysis are how we keep ourselves honest.",
-      "icon": "doubt"
+      "icon": "doubt",
+      "who": "Pyra",
+      "quip": "Prime suspect for every error? Me. Always me."
     },
     {
       "n": "VI",
       "title": "Respect for the animals",
       "text": "The animals in our studies deserve rigorous science. We follow the 3Rs and report our experiments to the ARRIVE standard, because an unreliable experiment wastes lives.",
-      "icon": "mouse"
+      "icon": "mouse",
+      "who": "Mo",
+      "quip": "I gave you my best data. Make it count."
     },
     {
       "n": "VII",
       "title": "Credit is earned and shared",
       "text": "Authorship reflects real contribution. Ideas, code, data and help are acknowledged. Plagiarism has no place here.",
-      "icon": "people"
+      "icon": "people",
+      "who": "The whole team",
+      "quip": "Et al. are people too."
     },
     {
       "n": "VIII",
       "title": "Speak up, without fear",
       "text": "Anyone, from first-semester student to PI, can and should question a result. Raising a concern in good faith is a service to science, never a betrayal.",
-      "icon": "speak"
+      "icon": "speak",
+      "who": "Pyra",
+      "quip": "Hold on… haven't we seen that cell before?"
     }
   ],
   "enemy": {
@@ -149,5 +165,6 @@
       "label": "The ARRIVE guidelines 2.0 for reporting animal research (Percie du Sert et al., 2020)",
       "href": "https://pubmed.ncbi.nlm.nih.gov/32663219/"
     }
-  ]
+  ],
+  "cast": "Starring Pyra, a CA1 pyramidal neuron made of glass; Mo, a lab mouse; and Dodgy Dot, a fabricated data point in sunglasses."
 }
